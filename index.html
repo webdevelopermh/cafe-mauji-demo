@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mauji | Time Cafe | Pune & Nagpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F2EA;
+    --ivory: #EDE6D8;
+    --terra: #C4623A;
+    --terra-light: #D97B55;
+    --espresso: #1A0F07;
+    --brown: #3D2010;
+    --sage: #7A8C6E;
+    --gold: #C8973E;
+    --warm-white: #FDFAF5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(247,242,234,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,98,58,0.15);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600;
+    color: var(--terra); letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--espresso); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brown); text-decoration: none; font-weight: 500;
+    position: relative; padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1px; background: var(--terra);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--terra); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--terra); color: white;
+    padding: 0.65rem 1.6rem; border-radius: 2px;
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; border: none; font-weight: 500;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--brown); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--brown); display: block; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 4rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem; color: var(--terra); margin-bottom: 1rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--espresso);
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-h1 em { font-style: italic; color: var(--terra); }
+  .hero-desc {
+    margin-top: 1.8rem;
+    font-size: 1.05rem; line-height: 1.75; color: var(--brown);
+    max-width: 440px; font-weight: 300;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--terra); color: white;
+    padding: 0.85rem 2.2rem; border-radius: 2px;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; border: none; font-weight: 500;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--espresso); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,15,7,0.2); }
+  .btn-outline {
+    background: transparent; color: var(--espresso);
+    padding: 0.85rem 2.2rem; border-radius: 2px;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; border: 1.5px solid var(--espresso); font-weight: 500;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--espresso); color: white; transform: translateY(-2px); }
+  .hero-pricing {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s 1s forwards;
+  }
+  .price-badge {
+    display: flex; flex-direction: column;
+  }
+  .price-badge .amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; color: var(--terra); line-height: 1;
+  }
+  .price-badge .label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); margin-top: 2px;
+  }
+  .price-divider { width: 1px; background: var(--ivory); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-img-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    height: 100%; gap: 6px; padding: 6px;
+    opacity: 0; animation: fadeIn 1s 0.3s forwards;
+  }
+  .hero-img-grid .img-cell {
+    background: var(--ivory); border-radius: 4px; overflow: hidden;
+    position: relative;
+  }
+  .hero-img-grid .img-cell:first-child { grid-row: span 2; }
+  .img-cell img { width: 100%; height: 100%; object-fit: cover; }
+  .img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(196,98,58,0.1), transparent);
+  }
+
+  /* Placeholder images via CSS patterns */
+  .cafe-img-1 { background: linear-gradient(135deg, #8B5E3C 0%, #C4623A 50%, #3D2010 100%); }
+  .cafe-img-2 { background: linear-gradient(135deg, #7A8C6E 0%, #A8B89A 100%); }
+  .cafe-img-3 { background: linear-gradient(135deg, #C8973E 0%, #EDE6D8 100%); }
+  .cafe-img-4 { background: linear-gradient(180deg, #3D2010 0%, #C4623A 100%); }
+  .img-label {
+    position: absolute; bottom: 12px; left: 12px;
+    font-family: 'Caveat', cursive; font-size: 1.1rem;
+    color: white; text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+
+  /* scroll hint */
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); opacity: 0; animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-hint .line {
+    width: 1px; height: 40px; background: var(--sage);
+    animation: scrollLine 1.5s 1.5s infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.5); }
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    padding: 7rem 4rem;
+    background: var(--espresso);
+    position: relative; overflow: hidden;
+  }
+  #how::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,98,58,0.15), transparent 70%);
+  }
+  .section-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem; color: var(--terra-light);
+    margin-bottom: 0.5rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.1;
+  }
+  .section-title.light { color: var(--cream); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 4rem;
+    position: relative;
+  }
+  .steps-grid::before {
+    content: ''; position: absolute;
+    top: 48px; left: 0; right: 0; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(196,98,58,0.4), transparent);
+  }
+  .step-card {
+    padding: 2rem 1.5rem 2rem;
+    position: relative;
+    transition: background 0.3s;
+    border-top: none;
+  }
+  .step-card:hover { background: rgba(247,242,234,0.04); }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1.5px solid rgba(196,98,58,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--terra-light);
+    margin-bottom: 1.5rem; position: relative; z-index: 1;
+    background: var(--espresso);
+  }
+  .step-icon {
+    font-size: 1.6rem; margin-bottom: 1rem;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 400;
+    color: var(--cream); margin-bottom: 0.6rem;
+  }
+  .step-desc {
+    font-size: 0.85rem; line-height: 1.7;
+    color: rgba(237,230,216,0.6); font-weight: 300;
+  }
+  .step-connector {
+    position: absolute; top: 23px; right: -10px;
+    font-size: 1.2rem; color: rgba(196,98,58,0.4);
+    z-index: 2;
+  }
+  .step-card:last-child .step-connector { display: none; }
+
+  /* ── SPACES ── */
+  #spaces {
+    padding: 7rem 4rem;
+    background: var(--warm-white);
+  }
+  .spaces-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .spaces-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+  }
+  .space-card {
+    border-radius: 6px; overflow: hidden;
+    position: relative; cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .space-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,15,7,0.15); }
+  .space-card.featured {
+    grid-column: span 2;
+  }
+  .space-img {
+    height: 260px; position: relative; overflow: hidden;
+  }
+  .space-card.featured .space-img { height: 360px; }
+  .space-bg {
+    width: 100%; height: 100%;
+    transition: transform 0.5s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .space-card:hover .space-bg { transform: scale(1.05); }
+  .sp1 { background: linear-gradient(135deg, #6B4C3B, #C4623A, #8B5E3C); }
+  .sp2 { background: linear-gradient(135deg, #3D5A3E, #7A8C6E, #A8B89A); }
+  .sp3 { background: linear-gradient(135deg, #5A3E6B, #8B6FAF, #C4A8D8); }
+  .sp4 { background: linear-gradient(135deg, #C8973E, #F0C060, #A87828); }
+  .sp5 { background: linear-gradient(135deg, #3E5A6B, #6FA8AF, #A8D8D8); }
+  .sp6 { background: linear-gradient(135deg, #6B3E3E, #AF6F6F, #D8A8A8); }
+  .space-info {
+    padding: 1.3rem 1.5rem;
+    background: white;
+  }
+  .space-tag {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--terra); font-weight: 500; margin-bottom: 0.4rem; display: block;
+  }
+  .space-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--espresso);
+    margin-bottom: 0.4rem;
+  }
+  .space-desc {
+    font-size: 0.82rem; line-height: 1.6; color: #6B5A4E;
+  }
+  .space-price {
+    margin-top: 0.7rem;
+    font-size: 0.78rem; color: var(--terra); font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── GALLERY ── */
+  #gallery {
+    padding: 7rem 4rem;
+    background: var(--ivory);
+  }
+  .gallery-intro {
+    max-width: 500px; margin-bottom: 3.5rem;
+  }
+  .gallery-intro p {
+    margin-top: 1rem; font-size: 0.95rem; line-height: 1.7;
+    color: var(--brown); font-weight: 300;
+  }
+  .gallery-masonry {
+    columns: 4; column-gap: 12px;
+  }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 12px;
+    border-radius: 4px; overflow: hidden;
+    position: relative; cursor: pointer;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,15,7,0.5);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem; color: white;
+  }
+  .g-block {
+    width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .g1 { height: 220px; background: linear-gradient(160deg, #8B5E3C, #C4623A); }
+  .g2 { height: 160px; background: linear-gradient(160deg, #7A8C6E, #3D5A3E); }
+  .g3 { height: 280px; background: linear-gradient(160deg, #C8973E, #8B6A20); }
+  .g4 { height: 180px; background: linear-gradient(160deg, #3D2010, #6B3A1F); }
+  .g5 { height: 240px; background: linear-gradient(160deg, #5A3E6B, #9B6FAF); }
+  .g6 { height: 190px; background: linear-gradient(160deg, #C4623A, #8B3A1F); }
+  .g7 { height: 270px; background: linear-gradient(160deg, #3E5A6B, #7AAFC4); }
+  .g8 { height: 160px; background: linear-gradient(160deg, #A87828, #D4A040); }
+  .g9 { height: 210px; background: linear-gradient(160deg, #7A8C6E, #C4B89A); }
+  .g10 { height: 250px; background: linear-gradient(160deg, #C4623A, #3D2010); }
+  .g11 { height: 175px; background: linear-gradient(160deg, #6B4C3B, #A87060); }
+  .g12 { height: 230px; background: linear-gradient(160deg, #3D5A3E, #8AAA6E); }
+  .gallery-note {
+    text-align: center; margin-top: 2rem;
+    font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--sage);
+  }
+
+  /* ── BOOKING ── */
+  #booking {
+    padding: 7rem 4rem;
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .booking-left { }
+  .booking-left .section-title { margin-bottom: 1rem; }
+  .booking-left p {
+    font-size: 0.95rem; line-height: 1.75; color: var(--brown);
+    font-weight: 300; margin-bottom: 2rem;
+  }
+  .booking-highlights { display: flex; flex-direction: column; gap: 1rem; }
+  .bh-item { display: flex; align-items: flex-start; gap: 0.8rem; }
+  .bh-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--terra);
+    margin-top: 7px; flex-shrink: 0;
+  }
+  .bh-text { font-size: 0.88rem; line-height: 1.6; color: var(--brown); }
+
+  .booking-form {
+    background: white; border-radius: 8px;
+    padding: 2.5rem; box-shadow: 0 4px 30px rgba(26,15,7,0.08);
+  }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; color: var(--espresso);
+    margin-bottom: 1.8rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+  .form-group label {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--sage); font-weight: 500;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid var(--ivory); border-radius: 4px;
+    padding: 0.75rem 1rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--espresso);
+    background: var(--warm-white); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--terra); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .space-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
+  .pill {
+    padding: 0.4rem 1rem; border-radius: 20px; cursor: pointer;
+    font-size: 0.78rem; border: 1.5px solid var(--ivory);
+    transition: all 0.2s; background: white; color: var(--brown);
+    user-select: none;
+  }
+  .pill.active, .pill:hover { background: var(--terra); color: white; border-color: var(--terra); }
+  .form-submit {
+    width: 100%; padding: 1rem;
+    background: var(--espresso); color: white;
+    border: none; border-radius: 4px; cursor: pointer;
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; transition: all 0.2s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--terra); transform: translateY(-1px); }
+  .form-success {
+    display: none; text-align: center; padding: 2rem 1rem;
+  }
+  .form-success .check { font-size: 2.5rem; }
+  .form-success h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; margin: 0.8rem 0 0.4rem;
+    color: var(--espresso);
+  }
+  .form-success p { font-size: 0.88rem; color: var(--sage); }
+
+  /* ── FEATURED IN ── */
+  #press {
+    padding: 3.5rem 4rem;
+    background: var(--espresso);
+    display: flex; align-items: center; gap: 4rem; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .press-label {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(237,230,216,0.4); white-space: nowrap;
+  }
+  .press-logos { display: flex; gap: 3rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .press-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 600; letter-spacing: 0.05em;
+    color: rgba(237,230,216,0.45);
+    transition: color 0.2s; cursor: default;
+  }
+  .press-logo:hover { color: rgba(237,230,216,0.85); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    padding: 7rem 4rem;
+    background: var(--warm-white);
+  }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3.5rem;
+  }
+  .testimonial-card {
+    background: white; padding: 2rem;
+    border-radius: 6px; position: relative;
+    border-top: 3px solid var(--terra);
+    transition: box-shadow 0.3s;
+  }
+  .testimonial-card:hover { box-shadow: 0 10px 40px rgba(26,15,7,0.1); }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; line-height: 1; color: var(--ivory);
+    position: absolute; top: 1rem; right: 1.5rem; font-weight: 300;
+  }
+  .testimonial-text {
+    font-size: 0.9rem; line-height: 1.75; color: var(--brown);
+    font-weight: 300; font-style: italic; margin-bottom: 1.5rem;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
+  .author-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--ivory); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .author-name { font-size: 0.82rem; font-weight: 500; color: var(--espresso); }
+  .author-sub { font-size: 0.72rem; color: var(--sage); }
+  .stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 0.8rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--espresso);
+    padding: 5rem 4rem 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 4rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+    color: var(--cream); margin-bottom: 1rem; display: block;
+  }
+  .footer-logo em { font-style: italic; color: var(--terra-light); }
+  .footer-desc {
+    font-size: 0.85rem; line-height: 1.75;
+    color: rgba(237,230,216,0.5); font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(237,230,216,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--terra); background: var(--terra); }
+  .footer-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(237,230,216,0.4); margin-bottom: 1.2rem; font-weight: 400;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col ul a {
+    font-size: 0.85rem; color: rgba(237,230,216,0.65);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--terra-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(237,230,216,0.1);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(237,230,216,0.3); }
+
+  /* ── MOBILE NAV DRAWER ── */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: var(--cream); padding: 6rem 2rem 2rem;
+    flex-direction: column; gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: var(--espresso);
+    text-decoration: none; border-bottom: 1px solid var(--ivory);
+    padding-bottom: 1rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-right { height: 50vw; min-height: 280px; }
+
+    #how { padding: 5rem 1.5rem; }
+    .steps-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .steps-grid::before { display: none; }
+    .step-connector { display: none; }
+
+    #spaces { padding: 5rem 1.5rem; }
+    .spaces-grid { grid-template-columns: 1fr; }
+    .space-card.featured { grid-column: span 1; }
+
+    #gallery { padding: 5rem 1.5rem; }
+    .gallery-masonry { columns: 2; }
+
+    #booking { padding: 5rem 1.5rem; grid-template-columns: 1fr; gap: 3rem; }
+
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    footer { padding: 4rem 1.5rem 2rem; }
+
+    #press { padding: 2.5rem 1.5rem; gap: 2rem; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .hero-pricing { gap: 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .gallery-masonry { columns: 2; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-h1 { font-size: 2.8rem; }
+  }
+  /* AI ASSISTANT */
+
+.ai-assistant{
+text-align:center;
+padding:80px 20px;
+background:#fafafa;
+}
+
+.ai-robot{
+width:120px;
+animation:floatBot 3s ease-in-out infinite;
+margin-bottom:20px;
+}
+
+@keyframes floatBot{
+0%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0);}
+}
+
+.ai-faq button{
+display:block;
+margin:10px auto;
+padding:10px 15px;
+border:none;
+border-radius:6px;
+background:#333;
+color:white;
+cursor:pointer;
+}
+
+.ai-answer{
+display:none;
+margin-top:20px;
+padding:20px;
+max-width:500px;
+margin-left:auto;
+margin-right:auto;
+background:white;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Mauji <span>Cafe</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#spaces">Spaces</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book Now</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Reserve a Space</button>
+  <div class="hamburger" onclick="toggleMenu()" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#how" onclick="toggleMenu()">How it Works</a>
+  <a href="#spaces" onclick="toggleMenu()">Spaces</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#booking" onclick="toggleMenu()">Book a Space</a>
+  <a href="#testimonials" onclick="toggleMenu()">Stories</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-tag">✦ India's First Time Cafe</span>
+    <h1 class="hero-h1">An ode to<br><em>slow living</em><br>in Pune & Nagpur</h1>
+    <p class="hero-desc">Pay by the hour, sip unlimited beverages, and spend your time exactly as you wish — working, creating, connecting, or simply being.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book a Space</a>
+      <a href="#how" class="btn-outline">How It Works</a>
+    </div>
+    <div class="hero-pricing">
+      <div class="price-badge">
+        <span class="amount">₹210</span>
+        <span class="label">Per Hour / Time Cafe</span>
+      </div>
+      <div class="price-divider"></div>
+      <div class="price-badge">
+        <span class="amount">₹1500</span>
+        <span class="label">Per Hour / Event & Studio</span>
+      </div>
+      <div class="price-divider"></div>
+      <div class="price-badge">
+        <span class="amount">₹10K</span>
+        <span class="label">Monthly Membership</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="img-cell">
+        <div class="cafe-img-1" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;">☕</div>
+        <div class="img-overlay"></div>
+        <span class="img-label">The Time Cafe</span>
+      </div>
+      <div class="img-cell">
+        <div class="cafe-img-2" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🌿</div>
+        <div class="img-overlay"></div>
+        <span class="img-label">Workspace</span>
+      </div>
+      <div class="img-cell">
+        <div class="cafe-img-3" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🎨</div>
+        <div class="img-overlay"></div>
+        <span class="img-label">Studio</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <span class="section-eyebrow">Simple & Seamless</span>
+  <h2 class="section-title light">How it works</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">📲</div>
+      <h3 class="step-title">Scan & Check In</h3>
+      <p class="step-desc">Scan the QR code at the entrance, sign up or log in, and hit Check In. Your timer starts and the space is yours.</p>
+      <span class="step-connector">→</span>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">☕</div>
+      <h3 class="step-title">Settle In & Order</h3>
+      <p class="step-desc">Find your favourite nook. Order unlimited beverages & snacks directly from the dashboard — the kitchen gets it instantly.</p>
+      <span class="step-connector">→</span>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">🌀</div>
+      <h3 class="step-title">Work, Play, Just Be</h3>
+      <p class="step-desc">Work, read, create, or simply do nothing. Wi-Fi, a library, maker space, and studio are all available during your stay.</p>
+      <span class="step-connector">→</span>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon">✨</div>
+      <h3 class="step-title">Check Out & Pay</h3>
+      <p class="step-desc">Hit Checkout when you're done. Pay only for the time you spent via GPay, UPI, or card. Fully cashless & effortless.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPACES -->
+<section id="spaces">
+  <div class="spaces-header">
+    <div>
+      <span class="section-eyebrow">Our Spaces</span>
+      <h2 class="section-title">Every corner tells<br>a different story</h2>
+    </div>
+    <a href="#booking" class="btn-outline">Book Any Space</a>
+  </div>
+  <div class="spaces-grid">
+    <div class="space-card featured">
+      <div class="space-img">
+        <div class="space-bg sp1">☕</div>
+        <div class="img-overlay"></div>
+      </div>
+      <div class="space-info">
+        <span class="space-tag">Most Popular</span>
+        <h3 class="space-name">The Time Cafe</h3>
+        <p class="space-desc">India's first pay-per-hour cafe experience. Unlimited beverages, Wi-Fi, and the freedom to spend your time exactly as you wish. No pressure, no orders — just good vibes.</p>
+        <p class="space-price">Starts at ₹210 / hour · Unlimited beverages included</p>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-img">
+        <div class="space-bg sp2">🌿</div>
+      </div>
+      <div class="space-info">
+        <span class="space-tag">Focus & Flow</span>
+        <h3 class="space-name">Workspace</h3>
+        <p class="space-desc">Thoughtfully designed for freelancers, small teams, and artists. Fully equipped to keep you productive and inspired.</p>
+        <p class="space-price">Monthly membership from ₹10,000</p>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-img">
+        <div class="space-bg sp3">🎥</div>
+      </div>
+      <div class="space-info">
+        <span class="space-tag">Create & Record</span>
+        <h3 class="space-name">Studio</h3>
+        <p class="space-desc">A dedicated creative space for photographers, podcasters, and content creators. Your entire creative playground.</p>
+        <p class="space-price">Starts at ₹1,500 / hour</p>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-img">
+        <div class="space-bg sp4">🎪</div>
+      </div>
+      <div class="space-info">
+        <span class="space-tag">Host & Connect</span>
+        <h3 class="space-name">Event Spaces</h3>
+        <p class="space-desc">Seminars, exhibitions, workshops, or conferences — we provide the space and support for a seamless event experience.</p>
+        <p class="space-price">Starts at ₹1,500 / hour</p>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-img">
+        <div class="space-bg sp5">📚</div>
+      </div>
+      <div class="space-info">
+        <span class="space-tag">Read & Reflect</span>
+        <h3 class="space-name">Library</h3>
+        <p class="space-desc">A curated collection of fiction and non-fiction — management to design — some donated by our community.</p>
+        <p class="space-price">Included with Time Cafe access</p>
+      </div>
+    </div>
+    <div class="space-card">
+      <div class="space-img">
+        <div class="space-bg sp6">🛠️</div>
+      </div>
+      <div class="space-info">
+        <span class="space-tag">Make & Build</span>
+        <h3 class="space-name">Maker Space</h3>
+        <p class="space-desc">For potters, prototype builders, and hands-on creators. Infrastructure in place to bring your ideas to life.</p>
+        <p class="space-price">Ask us about availability</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-intro">
+    <span class="section-eyebrow">The Mauji Vibe</span>
+    <h2 class="section-title">Captured in moments</h2>
+    <p>Every corner, every conversation, every creative spark — this is what slow living looks like at Mauji.</p>
+  </div>
+  <div class="gallery-masonry">
+    <div class="gallery-item"><div class="g-block g1">☕</div><div class="gallery-overlay">The Time Cafe</div></div>
+    <div class="gallery-item"><div class="g-block g2">🌿</div><div class="gallery-overlay">Morning Greens</div></div>
+    <div class="gallery-item"><div class="g-block g3">✨</div><div class="gallery-overlay">Golden Hour</div></div>
+    <div class="gallery-item"><div class="g-block g4">📖</div><div class="gallery-overlay">Library Nook</div></div>
+    <div class="gallery-item"><div class="g-block g5">🎙️</div><div class="gallery-overlay">Podcast Studio</div></div>
+    <div class="gallery-item"><div class="g-block g6">🔥</div><div class="gallery-overlay">Evening Talks</div></div>
+    <div class="gallery-item"><div class="g-block g7">💙</div><div class="gallery-overlay">Workspace Vibes</div></div>
+    <div class="gallery-item"><div class="g-block g8">🎨</div><div class="gallery-overlay">Art Store</div></div>
+    <div class="gallery-item"><div class="g-block g9">🌿</div><div class="gallery-overlay">Slow Mornings</div></div>
+    <div class="gallery-item"><div class="g-block g10">🎉</div><div class="gallery-overlay">Community Events</div></div>
+    <div class="gallery-item"><div class="g-block g11">☕</div><div class="gallery-overlay">Conversations</div></div>
+    <div class="gallery-item"><div class="g-block g12">🛠️</div><div class="gallery-overlay">Maker Space</div></div>
+  </div>
+  <p class="gallery-note">✦ Follow @maujispaces on Instagram for daily doses of slow living</p>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-left">
+    <span class="section-eyebrow">Reserve Your Space</span>
+    <h2 class="section-title">Book a space,<br>make it yours</h2>
+    <p>Whether it's a solo work session, a content shoot, or a 50-person event — Mauji has a space for every intention. Fill in the form and we'll confirm your booking within a few hours.</p>
+    <div class="booking-highlights">
+      <div class="bh-item">
+        <div class="bh-dot"></div>
+        <span class="bh-text">All bookings include unlimited beverages & Wi-Fi (Time Cafe / Workspace)</span>
+      </div>
+      <div class="bh-item">
+        <div class="bh-dot"></div>
+        <span class="bh-text">Cashless space — pay via UPI, GPay, or card</span>
+      </div>
+      <div class="bh-item">
+        <div class="bh-dot"></div>
+        <span class="bh-text">BYO friendly — bring your own food or order in</span>
+      </div>
+      <div class="bh-item">
+        <div class="bh-dot"></div>
+        <span class="bh-text">Event logistics & marketing support available for hosted events</span>
+      </div>
+      <div class="bh-item">
+        <div class="bh-dot"></div>
+        <span class="bh-text">Custom plans available — monthly passes, bulk hours, and more</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-form" id="bookingFormContainer">
+    <h3 class="form-title">Make a Reservation</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Aarav Sharma" id="f-name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 98765 43210" id="f-phone">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="hello@you.com" id="f-email">
+    </div>
+    <div class="form-group">
+      <label>Choose Space</label>
+      <div class="space-pills" id="pillGroup">
+        <span class="pill active" onclick="selectPill(this)">Time Cafe</span>
+        <span class="pill" onclick="selectPill(this)">Workspace</span>
+        <span class="pill" onclick="selectPill(this)">Studio</span>
+        <span class="pill" onclick="selectPill(this)">Event Space</span>
+        <span class="pill" onclick="selectPill(this)">Maker Space</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="form-group">
+        <label>City</label>
+        <select id="f-city">
+          <option value="">Select City</option>
+          <option>Pune</option>
+          <option>Nagpur</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Anything to add?</label>
+      <textarea placeholder="Tell us about your visit or event..." id="f-note"></textarea>
+    </div>
+    <button class="form-submit" onclick="submitForm()">Confirm Reservation →</button>
+
+    <div class="form-success" id="formSuccess">
+      <div class="check">✅</div>
+      <h3>You're all set!</h3>
+      <p>We've received your reservation request and will confirm within a few hours.<br>See you at Mauji! ☕</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section id="press">
+  <span class="press-label">Featured In</span>
+  <div class="press-logos">
+    <span class="press-logo">The Logical Indian</span>
+    <span class="press-logo">LBB</span>
+    <span class="press-logo">What's Hot Pune</span>
+    <span class="press-logo">Indian Express</span>
+    <span class="press-logo">Times of India</span>
+    <span class="press-logo">Indian Retailer</span>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <span class="section-eyebrow">Community Stories</span>
+  <h2 class="section-title">What our Maujis say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Mauji changed how I work. I stopped counting coffee breaks and started actually being present. It's my third office now.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👨‍💻</div>
+        <div>
+          <p class="author-name">Rohan Mehta</p>
+          <p class="author-sub">Freelance Designer, Pune</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">We hosted our startup's quarterly meet here. The event team handled everything — the vibe was incredible and our team loved it.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩‍🚀</div>
+        <div>
+          <p class="author-name">Priya Joshi</p>
+          <p class="author-sub">Co-founder, TechVentures</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">The studio is a creator's dream. Clean lighting, great acoustics for podcasts, and the hourly billing means I never feel rushed. Pure mauji energy.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🎙️</div>
+        <div>
+          <p class="author-name">Ankit Verma</p>
+          <p class="author-sub">Podcaster & Content Creator</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <section class="ai-assistant">
+
+<h2>Mauji AI Assistant</h2>
+<p>Ask anything about the cafe</p>
+
+<img class="ai-robot" src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+
+<div class="ai-faq">
+
+<button onclick="maujiBot(1)">
+How does Mauji Time Cafe work?
+</button>
+
+<button onclick="maujiBot(2)">
+Can I host events at Mauji?
+</button>
+
+<button onclick="maujiBot(3)">
+Do I need to book a workspace?
+</button>
+
+<button onclick="maujiBot(4)">
+What food and drinks are available?
+</button>
+
+</div>
+
+<div class="ai-answer" id="ai-answer"></div>
+
+</section>
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">Mauji <em>Cafe</em></span>
+      <p class="footer-desc">India's first & biggest Time Cafe — a sanctuary devoid of fear and judgments, where every moment is yours to savour.</p>
+      <div class="social-links">
+        <a class="social-link" href="https://instagram.com/maujispaces" target="_blank">📸</a>
+        <a class="social-link" href="#" target="_blank">💼</a>
+        <a class="social-link" href="#" target="_blank">▶️</a>
+        <a class="social-link" href="#" target="_blank">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#how">How it Works</a></li>
+        <li><a href="#spaces">Our Spaces</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Blogs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#">Join the Team</a></li>
+        <li><a href="#">Franchise</a></li>
+        <li><a href="#">Campus Ambassador</a></li>
+        <li><a href="#">Host an Event</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:8010632001">📞 8010632001</a></li>
+        <li><a href="mailto:pune@maujicafe.com">✉ pune@maujicafe.com</a></li>
+        <li><a href="#">📍 Pune</a></li>
+        <li><a href="#">📍 Nagpur</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>©2024 Mauji — The Time Cafe & Spaces | Trawork LLP | Third Space Hospitality Pvt. Ltd.</p>
+    <p><a href="#" style="color:rgba(237,230,216,0.3);text-decoration:none;">Privacy Policy</a> · <a href="#" style="color:rgba(237,230,216,0.3);text-decoration:none;">Terms & Conditions</a></p>
+  </div>
+</footer>
+
+<script>
+  // Hamburger toggle
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+  }
+
+  // Sticky nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 40 ? '0 2px 20px rgba(26,15,7,0.08)' : 'none';
+  });
+
+  // Space pill selection
+  function selectPill(el) {
+    document.querySelectorAll('#pillGroup .pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Form submission
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const date = document.getElementById('f-date').value;
+    const city = document.getElementById('f-city').value;
+
+    if (!name || !phone || !email || !date || !city) {
+      alert('Please fill in all required fields before submitting.');
+      return;
+    }
+
+    // Show success
+    document.querySelector('.booking-form h3').style.display = 'none';
+    document.querySelectorAll('.form-group, .form-row, .space-pills, .form-submit').forEach(el => el.style.display = 'none');
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // Scroll-reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step-card, .space-card, .gallery-item, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+<script>
+
+function maujiBot(q){
+
+let answer="";
+
+if(q==1){
+answer="At Mauji you pay for the time you spend in the cafe. Beverages are included while you work, relax or attend events.";
+}
+
+if(q==2){
+answer="Yes. Mauji allows people to host workshops, meetups and community gatherings.";
+}
+
+if(q==3){
+answer="Walk-ins are welcome but booking a workspace is recommended during busy hours.";
+}
+
+if(q==4){
+answer="Mauji offers beverages and snacks while you enjoy the space.";
+}
+
+let box=document.getElementById("ai-answer");
+
+box.style.display="block";
+box.innerHTML=answer;
+
+}
+
+</script>
+</body>
+</html>
